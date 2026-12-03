@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "DM Mono", ui-monospace, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+}
+
+@layer components {
+  /* ── CARD ─────────────────────────────────────────── */
+  .visman-card {
+    @apply bg-white border border-gray-100 rounded-xl shadow-card;
+  }
+
+  /* ── BUTTON BASE ──────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           text-sm font-medium transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800;
+  }
+  .btn-secondary {
+    @apply btn bg-white border border-gray-200 text-gray-700
+           hover:bg-gray-50 active:bg-gray-100;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-gray-600 hover:bg-gray-100;
+  }
+
+  /* ── PILL / BADGE ─────────────────────────────────── */
+  .pill {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           text-xs font-medium;
+  }
+  .pill-blue   { @apply pill bg-blue-50 text-blue-700; }
+  .pill-green  { @apply pill bg-green-50 text-green-700; }
+  .pill-red    { @apply pill bg-red-50 text-red-700; }
+  .pill-amber  { @apply pill bg-amber-50 text-amber-700; }
+  .pill-gray   { @apply pill bg-gray-100 text-gray-700; }
+  .pill-purple { @apply pill bg-purple-50 text-purple-700; }
+
+  /* ── DEADLINE PILLS ───────────────────────────────── */
+  .deadline-stage { @apply pill bg-blue-50 text-blue-700; }
+  .deadline-app   { @apply pill bg-green-50 text-green-700; }
+
+  /* ── INPUT ────────────────────────────────────────── */
+  .input {
+    @apply w-full px-3 py-2 border border-gray-200 rounded-lg
+           text-sm text-gray-900 bg-white placeholder:text-gray-400
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500
+           transition-all;
+  }
+  .textarea {
+    @apply input resize-none min-h-[80px];
+  }
+
+  /* ── TABLE ────────────────────────────────────────── */
+  .visman-table {
+    @apply w-full border-collapse text-sm;
+  }
+  .visman-table th {
+    @apply text-left px-4 py-2.5 text-xs font-semibold text-gray-500
+           uppercase tracking-wide border-b border-gray-100 bg-gray-50
+           cursor-pointer select-none whitespace-nowrap;
+  }
+  .visman-table td {
+    @apply px-4 py-3 border-b border-gray-50 text-gray-800;
+  }
+  .visman-table tbody tr:hover td {
+    @apply bg-gray-50/60;
+  }
+  .visman-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* ── SIDEBAR NAV BUTTON ───────────────────────────── */
+  .nav-btn {
+    @apply flex items-center gap-2.5 w-full px-3 py-2 rounded-lg
+           border border-transparent text-sm text-gray-600
+           hover:bg-gray-100 transition-colors duration-150 cursor-pointer;
+  }
+  .nav-btn.active {
+    @apply bg-brand-50 text-brand-700 font-medium border-brand-100;
+  }
+
+  /* ── WORKSPACE TABS ───────────────────────────────── */
+  .ws-tab {
+    @apply px-4 py-2 text-sm text-gray-500 border-b-2 border-transparent
+           hover:text-gray-800 transition-colors cursor-pointer;
+  }
+  .ws-tab.active {
+    @apply text-brand-700 border-brand-600 font-medium;
+  }
+
+  /* ── PIPELINE CARD ────────────────────────────────── */
+  .pipeline-card {
+    @apply bg-white border border-gray-100 rounded-xl p-3 mb-2
+           shadow-sm hover:shadow-card transition-shadow;
+  }
+  .pipeline-card.mine {
+    @apply border-brand-200;
+  }
+  .pipeline-card.unassigned {
+    @apply border-dashed border-gray-200 opacity-85;
+  }
+
+  /* ── AVATAR ───────────────────────────────────────── */
+  .avatar {
+    @apply flex items-center justify-center rounded-full
+           font-semibold flex-shrink-0 border-2;
+  }
+
+  /* ── NOTE CARD ────────────────────────────────────── */
+  .note-card {
+    @apply bg-gray-50 border border-gray-100 rounded-xl p-3 mb-2;
+  }
+
+  /* ── TASK ROW ─────────────────────────────────────── */
+  .task-row {
+    @apply flex items-center gap-3 px-4 py-3
+           border-b border-gray-50 last:border-b-0;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  /* Hide scrollbar but keep functionality */
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}

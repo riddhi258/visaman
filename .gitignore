@@ -1,0 +1,51 @@
+
+# Next.js
+frontend/.next/
+frontend/out/
+.next/
+
+# Dependencies
+frontend/node_modules/
+mobile/node_modules/
+node_modules/
+
+# Environment files - ignore actual secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+mobile/.env
+mobile/.env.*
+
+# Allow example environment files
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+!mobile/.env.example
+
+# Python virtual environments
+backend/venv/
+backend/.venv/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
